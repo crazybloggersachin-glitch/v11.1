@@ -1,0 +1,35 @@
+POONAM AI V11.1 — FIRST SETUP
+
+.env is a TEXT configuration file.
+
+If your Android File Manager shows options such as:
+- Image
+- Photo
+- Gallery
+- DOC/document viewer
+
+do NOT choose those.
+
+Choose a TEXT EDITOR / CODE EDITOR / TEXT option.
+If your file manager has no text-editor option, open the .env file from a text/code editor app instead.
+
+Inside .env:
+GEMINI_API_KEY=PASTE_YOUR_GEMINI_API_KEY_HERE
+PORT=8080
+
+Replace only PASTE_YOUR_GEMINI_API_KEY_HERE with your own key.
+
+V11.1 chat features:
+- New Chat can be opened repeatedly.
+- Previous chats are stored locally in the app/browser storage.
+- Opening a previous chat shows its saved messages.
+- Delete individual previous chats.
+- Clear the current chat from the history drawer.
+- Natural clear/delete phrases are recognized, including:
+  "चैट साफ करो", "चैट साफ हो जाए", "चैट डिलीट करो",
+  "पूरी चैट डिलीट करो", "बातचीत साफ करो", "chat clear", "delete chat".
+
+SECURITY:
+- Keep the real .env server-side.
+- Never upload the real .env to GitHub/public hosting.
+- Never package the real .env inside the APK.

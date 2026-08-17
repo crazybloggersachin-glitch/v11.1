@@ -1,0 +1,7 @@
+{
+  "name":"poonam-ai-v11-0-server",
+  "version":"11.1.0",
+  "type":"module",
+  "scripts":{"start":"node server.js"},
+  "dependencies":{"@google/genai":"latest","cors":"latest","dotenv":"latest","express":"latest","multer":"latest"}
+}
