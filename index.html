@@ -15,7 +15,7 @@
 <footer class="composer"><button class="btn plus" id="plus">＋</button><textarea id="input" rows="1" placeholder="Boss, यहाँ लिखो..."></textarea><button class="btn mic" id="mic">🎙️</button><button class="btn send" id="send">➤</button><div class="menu" id="menu"><button data-t="image">🖼️ Image भेजें</button><button data-t="video">🎥 Video भेजें</button><button data-t="file">📎 File भेजें</button></div></footer></div>
 <aside class="drawer" id="drawer"><b>💬 Chats</b><button class="tool" id="close">×</button><button class="new" id="new">＋ New Chat</button><button class="new" id="clearHistoryCurrent">🗑️ Current Chat साफ</button><div id="list"></div></aside><input id="picker" type="file" hidden>
 <script>
-const BACKEND_URL="https://v11-1-3.onrender.com";
+const BACKEND_URL="https://v11-1-3.onrender.com/chat";
 let id=localStorage.p102id||String(Date.now()), chats=JSON.parse(localStorage.p102chats||"{}"), voiceOn=true, kind="";
 if(!chats[id])chats[id]={title:"नई चैट",messages:[]};
 const chat=document.getElementById("chat"),input=document.getElementById("input"),state=document.getElementById("state");
@@ -35,6 +35,6 @@ const menu=document.getElementById("menu"),picker=document.getElementById("picke
 const drawer=document.getElementById("drawer");document.getElementById("history").onclick=()=>{drawer.classList.add("open");list()};document.getElementById("close").onclick=()=>drawer.classList.remove("open");document.getElementById("clearHistoryCurrent").onclick=()=>{chats[id].messages=[];chats[id].title="नई चैट";save();render();list()};document.getElementById("new").onclick=()=>{id=String(Date.now());chats[id]={title:"नई चैट",messages:[]};save();render();drawer.classList.remove("open")};
 function list(){let l=document.getElementById("list");l.innerHTML="";Object.keys(chats).reverse().forEach(k=>{let r=document.createElement("div");r.className="chatrow";let b=document.createElement("button");b.textContent=chats[k].title||("Chat "+new Date(+k).toLocaleString());b.onclick=()=>{id=k;save();render();drawer.classList.remove("open")};let x=document.createElement("button");x.className="del";x.textContent="🗑️";x.onclick=()=>{delete chats[k];if(k===id){id=Object.keys(chats)[0]||String(Date.now());if(!chats[id])chats[id]={messages:[]}}save();render();list()};r.append(b,x);l.append(r)})}
 const SR=window.SpeechRecognition||window.webkitSpeechRecognition;if(SR){let r=new SR();r.lang="hi-IN";r.onresult=e=>{input.value=e.results[0][0].transcript;send()};document.getElementById("mic").onclick=()=>{try{r.start();state.textContent="🎙️ सुन रही हूँ..."}catch(e){}}}else document.getElementById("mic").disabled=true;
-function render(){chat.innerHTML="";chats[id].messages.forEach(x=>draw(x,false));list()}draw({who:"ai",text:"नमस्ते Boss 🌸 मैं Poonam AI V11.1 हूँ।"},false);render();
+function render(){chat.innerHTML="";chats[id].messages.forEach(x=>draw(x,false));list()}draw({who:"ai",text:"नमस्ते Boss  मैं Poonam AI V11.1 हूँ।"},false);render();
 document.querySelectorAll(".quick button").forEach(b=>b.onclick=()=>{input.value=b.dataset.q;send()});
 </script></body></html>
