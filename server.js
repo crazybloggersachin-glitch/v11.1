@@ -6,6 +6,7 @@ import { GoogleGenAI } from "@google/genai";
 
 const app = express();
 const upload = multer({ storage: multer.memoryStorage(), limits: { fileSize: 25 * 1024 * 1024 } });
+app.use(express.static('./'));
 
 app.use(cors());
 app.use(express.json({ limit: "1mb" }));
