@@ -121,15 +121,8 @@ ${JSON.stringify(memory).slice(0, 4000)}
       }
     ];
 
-    const result =
-      await ai.models.generateContent({
-        model: "gemini-2.5-flash",
-        config: {
-          systemInstruction: system
-        },
-        contents
-      });
-
+    const result=await ai.models.generateContent({model:"gemini-1.5-flash",config:{systemInstruction:SYSTEM},contents});
+    
     res.json({
       reply:
         result.text ||
